@@ -10,7 +10,38 @@ let version: number = 5.43;
 let usuario: string = "Fernando";
 console.log("Nombre del sistema " + sistema + " V" + version);
 console.log("Bienvenido, [" + usuario + "] ");
-let tituloTarea: string[] = [];
+interface task{
+    id:number;
+    title:string;
+    completed:boolean;  
+}
+let tituloTarea: task[] = [];
+let idTarea:number = 1;
+let estado:boolean = false;
+
+const addTask = (titulo:string) =>{
+    let tareaNueva: task = {
+        id: idTarea,
+        title: titulo,
+        completed: estado,
+    };
+    tituloTarea.push(tareaNueva);
+    idTarea ++;
+}
+
+const listTasks = () => {
+    if(tituloTarea.length === 0){
+        console.log("No hay tareas por mostrar");
+    }
+    for(let i:number = 0; i < tituloTarea.length; i++){
+                console.log(`ID: ${tituloTarea[i].id} Titulo: ${tituloTarea[i].title} Completada: ${tituloTarea[i].completed}`);
+            }
+}
+
+const removeTaks = () => {
+    let eliminado = tituloTarea.pop();
+    console.log(`Dato eliminado es el: ${eliminado?.title}`);
+}
 
 let menu:string = `
         Bienvenidos al programa Seleccione una opcion: 
@@ -27,16 +58,16 @@ do{
     switch (op){
         case 1:
             let tarea = await rl.question("Agregue el nombre de la tarea: ");
-            tituloTarea.push(tarea);
+            addTask(tarea);
+            //tituloTarea.push(tarea);
             break;
         case 2:
-            let eliminado = tituloTarea.pop();
-            console.log(`Dato eliminado es el: ${eliminado}`);
+            removeTaks();
+            //let eliminado = tituloTarea.pop();
+            //console.log(`Dato eliminado es el: ${eliminado}`);
             break;
         case 3:
-            for(let i:number = 0; i< tituloTarea.length; i++){
-                console.log(tituloTarea[i]);
-            }
+            listTasks();
             break;
         case 4:
             console.log("Hasta la proxima");
