@@ -19,6 +19,22 @@ let tituloTarea: task[] = [];
 let idTarea:number = 1;
 let estado:boolean = false;
 
+const markCompleted = (id:number)=>{
+    const tarea = tituloTarea.find(task =>task.id === id);
+    if (tarea){
+        tarea.completed = true;
+        console.log("La tarea ",tarea.title,"fue completada")
+    }
+}
+
+const filterPending = () =>{
+    return tituloTarea.filter(task => task.completed === false);
+}
+
+const filterCompleted = () => {
+    return tituloTarea.filter(task => task.completed === true);
+}
+
 const addTask = (titulo:string) =>{
     let tareaNueva: task = {
         id: idTarea,
@@ -32,10 +48,15 @@ const addTask = (titulo:string) =>{
 const listTasks = () => {
     if(tituloTarea.length === 0){
         console.log("No hay tareas por mostrar");
+        return;
     }
-    for(let i:number = 0; i < tituloTarea.length; i++){
-                console.log(`ID: ${tituloTarea[i].id} Titulo: ${tituloTarea[i].title} Completada: ${tituloTarea[i].completed}`);
-            }
+    const tareasIngresadas = tituloTarea.map(task =>{
+        const{id,title,completed}=task;
+        return `Id: ${id} Titulo: ${title} Completada: ${completed}`;
+    });
+    tareasIngresadas.forEach(tarea =>{
+        console.log(tarea);
+    });
 }
 
 const removeTaks = () => {
@@ -48,7 +69,10 @@ let menu:string = `
         1. Agregar Tareas
         2. Eliminar ultima tarea
         3. Lista de Tareas
-        4. salir
+        4. Marcar Tarea Completada
+        5. Ver Tareas Pendientes
+        6. Ver Tareas Completadas
+        7. salir
     `
 console.log(menu);  
 let op:number;
@@ -70,14 +94,32 @@ do{
             listTasks();
             break;
         case 4:
-            console.log("Hasta la proxima");
+            let id = await rl.question("Ingrese el ID de la tarea");
+            markCompleted(parseInt(id));
+            break;
+        case 5:
+            console.log("Tareas Pendientes");
+            const pendientes = filterPending();
+            pendientes.forEach(task => {
+                console.log(`Id: ${task.id} Titulo: ${task.title} Completada: ${task.completed}`);
+            });
+            break;
+        case 6:
+            console.log("Tareas Completasas");
+            const completadas = filterCompleted();
+            completadas.forEach(task => {
+                console.log(`Id: ${task.id} Titulo: ${task.title} Completada: ${task.completed}`);
+            });
+            break;
+        case 7:
+            console.log("Gracias, Vuelva pronto");
             break;
         default:
             console.log("Equivocado");
             break;
    }
 
-}while(op != 4);
+}while(op != 7);
 console.log(tituloTarea);
 
 
