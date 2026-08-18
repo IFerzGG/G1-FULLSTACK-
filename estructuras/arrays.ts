@@ -35,3 +35,18 @@ for (let index = 0; index < notas.length; index++) {
 promedio = promedio / notas.length;
 console.log("el promedio es: "+promedio);
 
+let numEnteros:number[] = [2,3,12,78,99,43,22];
+let contadorImpar:number = 0;
+let contadorPar:number = 0;
+let resultado:number = 0;
+for(let i:number = 0; i < numEnteros.length; i++) {
+    resultado = numEnteros[i] % 2;
+    if( resultado == 0){
+        contadorPar++
+    }
+    else{
+        contadorImpar++;
+    }
+}
+console.log("Numero Pares: ",contadorPar," Numeros Impares: ", contadorImpar);
+

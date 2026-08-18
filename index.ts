@@ -19,6 +19,15 @@ let tituloTarea: task[] = [];
 let idTarea:number = 1;
 let estado:boolean = false;
 
+const saveToDB = (tarea: task): Promise<void> => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log(`La tarea "${tarea.title}" fue guardada en la base de datos`);
+            resolve();
+        }, 2000);
+    });
+};
+
 const markCompleted = (id:number)=>{
     const tarea = tituloTarea.find(task =>task.id === id);
     if (tarea){
@@ -35,15 +44,31 @@ const filterCompleted = () => {
     return tituloTarea.filter(task => task.completed === true);
 }
 
-const addTask = (titulo:string) =>{
-    let tareaNueva: task = {
-        id: idTarea,
-        title: titulo,
-        completed: estado,
-    };
-    tituloTarea.push(tareaNueva);
-    idTarea ++;
-}
+const addTask = async (titulo: string) => {
+    try {
+        if (titulo.trim() === "") {
+            throw new Error("El título de la tarea no puede estar vacío");
+        }
+
+        let tareaNueva: task = {
+            id: idTarea,
+            title: titulo,
+            completed: estado,
+        };
+
+        await saveToDB(tareaNueva);
+
+        tituloTarea.push(tareaNueva);
+        idTarea++;
+
+        console.log(`La tarea "${tareaNueva.title}" fue agregada correctamente`);
+
+    } catch (error) {
+        if (error instanceof Error) {
+            console.log(error.message);
+        }
+    }
+};
 
 const listTasks = () => {
     if(tituloTarea.length === 0){
@@ -82,7 +107,7 @@ do{
     switch (op){
         case 1:
             let tarea = await rl.question("Agregue el nombre de la tarea: ");
-            addTask(tarea);
+            await addTask(tarea);
             //tituloTarea.push(tarea);
             break;
         case 2:

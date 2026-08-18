@@ -124,3 +124,72 @@ for(let i: number = 0; i < n; i++){
     }
 }
 */
+
+/*
+let n:number = 8;
+let par:number = 2;
+let resultado:number = 1;
+let num1:number = 0;
+let num2:number = 1;
+let swich:boolean = true;
+for(let i:number = 0; i < n; i++) {
+    if(swich){
+        console.log(resultado);
+        resultado = num1 + num2;
+        num1 = num2;
+        num2 = resultado;
+        swich = false;
+    }
+    else{
+        console.log(par);
+        par += 2;
+        swich = true;
+    }
+}
+*/
+
+/*
+let n:number = 6;
+let resultado:number = 0;
+for(let i:number = 1; i <= n; i++) {
+    resultado += i;
+}
+console.log(resultado);
+*/
+
+/*
+let n:number = 5;
+while(n > 0){
+    console.log(n);
+    n--;
+}
+console.log("Despegue")
+*/
+/*
+let n:number = 0;
+let resultado:number = 0;
+let num1:number = 0;
+let num2:number = 1;
+for(let i:number = 1; i < n; i++) {
+    resultado = num1 + num2;
+    num1 = num2;
+    num2 = resultado;
+}
+console.log(resultado);
+*/
+/*
+let n:number = 4;
+let resultado:number = 0;
+let swich:boolean = true;
+for(let i:number = 1; i <= n; i++) {
+    if(swich){
+        resultado += i;
+        swich = false;
+    }
+    else{
+        resultado -= i;
+        swich = true;
+    }
+}
+console.log(resultado);
+*/
